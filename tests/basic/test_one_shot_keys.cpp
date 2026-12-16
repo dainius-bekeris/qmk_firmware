@@ -47,6 +47,59 @@ TEST_F(OneShot, OSMWithoutAdditionalKeypressDoesNothing) {
     clear_oneshot_mods();
 }
 
+TEST_F(OneShot, OSMAppliesOneShotToKeyWhenOtherModIsHeld) {
+    TestDriver driver;
+
+    auto       osm_key1 = KeymapKey(0, 0, 0, OSM(MOD_LSFT), KC_LSFT);
+    auto       osm_key2 = KeymapKey(0, 0, 1, OSM(MOD_LCTL), KC_LCTL);
+    auto       regular_key = KeymapKey(0, 1, 1, KC_A);
+
+    set_keymap({osm_key1, osm_key2, regular_key});
+
+    EXPECT_CALL(driver, send_keyboard_mock(KeyboardReport(osm_key1.report_code, osm_key2.report_code))).Times(1);
+    /* Press and release OSM key*/
+    osm_key1.press();
+    run_one_scan_loop();
+    osm_key1.release();
+    run_one_scan_loop();
+ 
+    /* Press and hold second OSM key*/
+    osm_key2.press();
+    idle_for(TAPPING_TERM+1);
+    testing::Mock::VerifyAndClearExpectations(&driver);
+
+    /* Press regular key */
+    EXPECT_CALL(driver, send_keyboard_mock(KeyboardReport(osm_key1.report_code, osm_key2.report_code, KC_A))).Times(1);
+    regular_key.press();
+    run_one_scan_loop();
+    testing::Mock::VerifyAndClearExpectations(&driver);
+    idle_for(TAPPING_TERM + 1);
+
+    EXPECT_CALL(driver, send_keyboard_mock(KeyboardReport(osm_key2.report_code))).Times(1);
+    /* Release regular key */
+    regular_key.release();
+    run_one_scan_loop();
+    testing::Mock::VerifyAndClearExpectations(&driver);
+
+    EXPECT_CALL(driver, send_keyboard_mock(KeyboardReport())).Times(1);
+    /* Release second OSM */
+    osm_key2.release();
+    run_one_scan_loop();
+    testing::Mock::VerifyAndClearExpectations(&driver);
+
+    /* Press regular key 2nd time */
+    EXPECT_CALL(driver, send_keyboard_mock(KeyboardReport(regular_key.report_code))).Times(1);
+    regular_key.press();
+    run_one_scan_loop();
+    testing::Mock::VerifyAndClearExpectations(&driver);
+
+    /* Release regular key 2nd time */
+    EXPECT_CALL(driver, send_keyboard_mock(KeyboardReport())).Times(1);
+    regular_key.release();
+    run_one_scan_loop();
+    testing::Mock::VerifyAndClearExpectations(&driver);
+}
+
 #if defined(ONESHOT_TIMEOUT)
 
 TEST_P(OneShotParametrizedTestFixture, OSMExpiredDoesNothing) {

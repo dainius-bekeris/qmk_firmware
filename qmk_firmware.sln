@@ -1,0 +1,56 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.002.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lib", "lib", "{0DAA2BEE-7DCE-4C93-A211-50356BF0502F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "lufa", "lufa", "{889B3642-DF44-403D-AB27-005F6A093042}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Projects", "Projects", "{718B0603-EBA6-47DB-9A5D-F8C3C7B1E578}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "LEDNotifier", "LEDNotifier", "{EBF4F19E-0BBB-4410-8501-115361EC01B6}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LEDMixer", "lib\lufa\Projects\LEDNotifier\LEDMixerApp\LEDMixer.csproj", "{58259DAB-9965-437B-814C-18FCC39854CA}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CPUMonitor", "lib\lufa\Projects\LEDNotifier\CPUUsageApp\CPUMonitor.csproj", "{0CA0ACA6-5281-4DBF-AEBE-917A35D19384}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TempDataLogger", "TempDataLogger", "{2C44D267-8124-4735-948F-1E8C233BD69B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TempLoggerHostApp", "lib\lufa\Projects\TempDataLogger\TempLogHostApp\TempLoggerHostApp.csproj", "{418BEFAD-3A4F-4B04-A1EB-19E27B4C8B1A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{58259DAB-9965-437B-814C-18FCC39854CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58259DAB-9965-437B-814C-18FCC39854CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58259DAB-9965-437B-814C-18FCC39854CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58259DAB-9965-437B-814C-18FCC39854CA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0CA0ACA6-5281-4DBF-AEBE-917A35D19384}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0CA0ACA6-5281-4DBF-AEBE-917A35D19384}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0CA0ACA6-5281-4DBF-AEBE-917A35D19384}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0CA0ACA6-5281-4DBF-AEBE-917A35D19384}.Release|Any CPU.Build.0 = Release|Any CPU
+		{418BEFAD-3A4F-4B04-A1EB-19E27B4C8B1A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{418BEFAD-3A4F-4B04-A1EB-19E27B4C8B1A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{418BEFAD-3A4F-4B04-A1EB-19E27B4C8B1A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{418BEFAD-3A4F-4B04-A1EB-19E27B4C8B1A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{889B3642-DF44-403D-AB27-005F6A093042} = {0DAA2BEE-7DCE-4C93-A211-50356BF0502F}
+		{718B0603-EBA6-47DB-9A5D-F8C3C7B1E578} = {889B3642-DF44-403D-AB27-005F6A093042}
+		{EBF4F19E-0BBB-4410-8501-115361EC01B6} = {718B0603-EBA6-47DB-9A5D-F8C3C7B1E578}
+		{58259DAB-9965-437B-814C-18FCC39854CA} = {EBF4F19E-0BBB-4410-8501-115361EC01B6}
+		{0CA0ACA6-5281-4DBF-AEBE-917A35D19384} = {EBF4F19E-0BBB-4410-8501-115361EC01B6}
+		{2C44D267-8124-4735-948F-1E8C233BD69B} = {718B0603-EBA6-47DB-9A5D-F8C3C7B1E578}
+		{418BEFAD-3A4F-4B04-A1EB-19E27B4C8B1A} = {2C44D267-8124-4735-948F-1E8C233BD69B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BB2FD3C1-7336-4F3C-885F-CAF5470F4E44}
+	EndGlobalSection
+EndGlobal

@@ -28,6 +28,14 @@ When no state changes have occured for DEBOUNCE milliseconds, we push the state.
 static bool         debouncing = false;
 static fast_timer_t debouncing_time;
 
+#if FAST_TIMER_T_SIZE < 32
+fast_timer_t timer_read_fast(void) { return timer_read(); }
+fast_timer_t timer_elapsed_fast(fast_timer_t last) { return timer_elapsed(last); }
+#else
+fast_timer_t timer_read_fast(void) { return timer_read32(); }
+fast_timer_t timer_elapsed_fast(fast_timer_t last) { return timer_elapsed32(last); }
+#endif
+
 void debounce_init(uint8_t num_rows) {}
 
 void debounce(matrix_row_t raw[], matrix_row_t cooked[], uint8_t num_rows, bool changed) {
@@ -47,6 +55,7 @@ void debounce(matrix_row_t raw[], matrix_row_t cooked[], uint8_t num_rows, bool 
 bool debounce_active(void) { return debouncing; }
 
 void debounce_free(void) {}
+
 #else  // no debouncing.
 #    include "none.c"
 #endif
